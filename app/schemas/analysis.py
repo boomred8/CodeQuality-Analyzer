@@ -7,6 +7,10 @@ from pydantic import (
     field_validator,
 )
 
+from app.core.source_validation import (
+    validate_python_source,
+)
+
 from app.core.config import settings
 
 class AnalyzerName(StrEnum):
@@ -90,6 +94,7 @@ class CodeAnalysisRequest(AnalysisOptions):
             raise ValueError(
                 "Source code exceeds the allowed byte limit."
             )
+        validate_python_source(code)
         return code
 
 class AnalysisIssue(StrictModel):

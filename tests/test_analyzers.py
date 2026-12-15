@@ -54,11 +54,15 @@ def test_ruff_undefined_variable() -> None:
     )
 
 
-def test_ruff_syntax_error() -> None:
-    code = "def broken_function(\n"
+def test_ruff_syntax_error(tmp_path: Path) -> None:
+    file_path = tmp_path / "source.py"
 
-    with temporary_source_file(code) as file_path:
-        result = RuffAnalyzer().analyze(file_path)
+    file_path.write_text(
+        "def broken_function(\n",
+        encoding="utf-8",
+    )
+
+    result = RuffAnalyzer().analyze(file_path)
 
     assert result.status == AnalyzerStatus.SUCCESS
     assert len(result.issues) > 0

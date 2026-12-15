@@ -53,9 +53,10 @@ def test_code_length_limit() -> None:
         CodeAnalysisRequest(code=code)
 
 def test_code_is_not_modified() -> None:
-    code = "\n    print('Hello')\n"
+    code = "\ndef hello():\n    print('Hello')  \n\n"
 
     request = CodeAnalysisRequest(code=code)
+
     assert request.code == code
 
 @pytest.mark.parametrize(
