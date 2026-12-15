@@ -35,24 +35,24 @@ async def get_analyzers() -> list[AnalyzerInfo]:
             name="ruff",
             description="Python linting and code quality",
             category="code_quality",
-            implemented=False,
+            implemented=True,
         ),
         AnalyzerInfo(
             name="pylint",
             description="Python code structure and quality",
             category="code_quality",
-            implemented=False,
+            implemented=True,
         ),
         AnalyzerInfo(
             name="mypy",
             description="Static type checking",
             category="type_checking",
-            implemented=False,
+            implemented=True,
         ),
         AnalyzerInfo(
             name="bandit",
             description="Static security analysis",
             category="security",
-            implemented=False,
+            implemented=True,
         ),
     ]
