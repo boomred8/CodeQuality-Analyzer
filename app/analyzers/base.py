@@ -6,6 +6,7 @@ from app.schemas.analysis import (
     AnalyzerResult,
 )
 
+
 class BaseAnalyzer(ABC):
     """Common interface for static analysis tools."""
     @property

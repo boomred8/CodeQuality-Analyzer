@@ -1,28 +1,23 @@
 import logging
-
 from threading import BoundedSemaphore
 from time import perf_counter
 
-from app.analyzers.base import BaseAnalyzer
-from app.analyzers.ruff_analyzer import RuffAnalyzer
-from app.analyzers.pylint_analyzer import PylintAnalyzer
-from app.analyzers.mypy_analyzer import MypyAnalyzer
 from app.analyzers.bandit_analyzer import BanditAnalyzer
-
+from app.analyzers.base import BaseAnalyzer
+from app.analyzers.mypy_analyzer import MypyAnalyzer
+from app.analyzers.pylint_analyzer import PylintAnalyzer
+from app.analyzers.ruff_analyzer import RuffAnalyzer
 from app.core.config import settings
-
 from app.schemas.analysis import (
+    AnalysisResponse,
+    AnalysisSummary,
     AnalyzerName,
     AnalyzerResult,
     AnalyzerStatus,
-    AnalysisResponse,
-    AnalysisSummary,
     CodeAnalysisRequest,
     Severity,
 )
-
 from app.services.file_service import temporary_source_file
-
 
 logger = logging.getLogger(__name__)
 

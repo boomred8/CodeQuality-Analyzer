@@ -1,17 +1,16 @@
-import pytest
-
-from app.analyzers.pylint_analyzer import PylintAnalyzer
-from app.analyzers.mypy_analyzer import MypyAnalyzer
-from app.analyzers.bandit_analyzer import BanditAnalyzer
-from app.schemas.analysis import IssueCategory
-
 from pathlib import Path
 
+import pytest
+
+from app.analyzers.bandit_analyzer import BanditAnalyzer
+from app.analyzers.mypy_analyzer import MypyAnalyzer
+from app.analyzers.pylint_analyzer import PylintAnalyzer
 from app.analyzers.ruff_analyzer import RuffAnalyzer
 from app.core.process_runner import ProcessResult
 from app.schemas.analysis import (
     AnalyzerName,
     AnalyzerStatus,
+    IssueCategory,
 )
 from app.services.file_service import temporary_source_file
 

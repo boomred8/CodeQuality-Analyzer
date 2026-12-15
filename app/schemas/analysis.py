@@ -7,11 +7,11 @@ from pydantic import (
     field_validator,
 )
 
+from app.core.config import settings
 from app.core.source_validation import (
     validate_python_source,
 )
 
-from app.core.config import settings
 
 class AnalyzerName(StrEnum):
     RUFF = "ruff"

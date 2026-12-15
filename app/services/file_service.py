@@ -1,5 +1,4 @@
 import re
-
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
@@ -9,7 +8,6 @@ from starlette.datastructures import UploadFile
 
 from app.core.config import settings
 from app.schemas.analysis import CodeAnalysisRequest
-
 
 FILENAME_PATTERN = re.compile(
     r"[a-zA-Z0-9_][a-zA-Z0-9_-]{0,119}\.py",

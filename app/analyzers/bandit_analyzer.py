@@ -1,6 +1,5 @@
 import json
 import logging
-
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -15,7 +14,6 @@ from app.schemas.analysis import (
 from app.services.normalizer import (
     normalize_bandit_severity,
 )
-
 
 logger = logging.getLogger(__name__)
 

@@ -2,7 +2,6 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 
-
 client = TestClient(
     app,
     base_url="http://localhost",
@@ -70,12 +69,12 @@ def test_invalid_http_method() -> None:
 
 def test_validation_error_does_not_expose_input() -> None:
     from fastapi import FastAPI
+    from fastapi.exceptions import RequestValidationError
 
     from app.core.exceptions import (
         validation_exception_handler,
     )
     from app.schemas.analysis import CodeAnalysisRequest
-    from fastapi.exceptions import RequestValidationError
 
     test_app = FastAPI()
 

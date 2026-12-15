@@ -1,20 +1,16 @@
-from fastapi import HTTPException, status
+from typing import Literal
+
+from fastapi import APIRouter, HTTPException, status
+from pydantic import BaseModel
 
 from app.schemas.analysis import (
     AnalysisResponse,
     CodeAnalysisRequest,
 )
-
 from app.services.analysis_service import (
     AnalysisBusyError,
     analysis_service,
 )
-
-from typing import Literal
-
-from fastapi import APIRouter
-from pydantic import BaseModel
-
 
 router = APIRouter(
     prefix="/api",

@@ -13,6 +13,7 @@ import {
     savePreference,
 } from "./i18n.js";
 
+import { translateDiagnostic } from "./diagnostics-i18n.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -360,6 +361,7 @@ function filteredIssues() {
 
         const searchableText = [
             issue.message,
+            translateDiagnostic(issue, getLanguage()),
             issue.rule_id,
             issue.filename,
             issue.analyzer,
@@ -419,7 +421,8 @@ function renderTable() {
             issue.column ?? "—",
         ].join(":");
 
-        const message = element("td", issue.message);
+        const message = element("td", translateDiagnostic(issue, getLanguage()));
+        message.title = issue.message;
 
         if (typeof issue.recommendation === "string") {
             message.append(

@@ -1,6 +1,5 @@
 import json
 import logging
-
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -13,7 +12,6 @@ from app.schemas.analysis import (
     AnalyzerStatus,
 )
 from app.services.normalizer import normalize_mypy_rule
-
 
 logger = logging.getLogger(__name__)
 

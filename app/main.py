@@ -1,28 +1,21 @@
+import logging
 from pathlib import Path
 
-from fastapi import Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, Request, status
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-
-import logging
-
-from fastapi.exceptions import RequestValidationError
-from app.core.exceptions import validation_exception_handler
-
-from fastapi import FastAPI, Request, status
-from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.analysis import router as analysis_router
+from app.api.file_analysis import router as file_analysis_router
 from app.core.config import settings
-from app.core.security import SecurityHeadersMiddleware
-
+from app.core.exceptions import validation_exception_handler
 from app.core.rate_limiter import RateLimitMiddleware
 from app.core.request_guard import RequestGuardMiddleware
 from app.core.request_limits import RequestSizeLimitMiddleware
-
-from app.api.file_analysis import router as file_analysis_router
+from app.core.security import SecurityHeadersMiddleware
 
 logging.basicConfig(
     level=logging.INFO,
