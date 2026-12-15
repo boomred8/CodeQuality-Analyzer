@@ -1,3 +1,10 @@
+from pathlib import Path
+
+from fastapi import Request
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
 import logging
 
 from fastapi.exceptions import RequestValidationError
@@ -23,6 +30,11 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
+BASE_DIR = Path(__file__).resolve().parent
+
+templates = Jinja2Templates(
+    directory=str(BASE_DIR / "templates")
+)
 
 def create_app() -> FastAPI:
     """Create and configure the FastAPI application."""
@@ -60,13 +72,29 @@ def create_app() -> FastAPI:
     application.include_router(analysis_router)
     application.include_router(file_analysis_router)
 
-    @application.get("/", tags=["General"])
-    async def root() -> dict[str, str]:
-        return {
-            "name": settings.app_name,
-            "version": settings.app_version,
-            "status": "running",
-        }
+    application.mount(
+        "/static",
+        StaticFiles(
+            directory=str(BASE_DIR / "static"),
+            follow_symlink=False,
+        ),
+        name="static",
+    )
+
+    @application.get(
+        "/",
+        response_class=HTMLResponse,
+        include_in_schema=False,
+    )
+    async def root(request: Request):
+        return templates.TemplateResponse(
+            request=request,
+            name="index.html",
+            context={
+                "max_code_length": settings.max_code_length,
+                "max_file_size": settings.max_file_size,
+            },
+        )
 
     @application.exception_handler(Exception)
     async def handle_unexpected_error(

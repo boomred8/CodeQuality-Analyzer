@@ -8,11 +8,18 @@ client = TestClient(
     base_url="http://localhost",
 )
 
-def test_root() -> None:
+def test_root_endpoint() -> None:
     response = client.get("/")
 
     assert response.status_code == 200
-    assert response.json()["name"] == "CodeQuality Analyzer"
+
+    assert "text/html" in response.headers["content-type"]
+
+    assert "CodeQuality Analyzer" in response.text
+
+    assert "/static/css/style.css" in response.text
+
+    assert "/static/js/main.js" in response.text
 
 def test_health_check() -> None:
     response = client.get("/api/health")

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+          content="Python static code analysis platform">
+
+    <title>CodeQuality Analyzer</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+    <script type="module"
+            src="/static/js/main.js"></script>
+</head>
+
+<body data-max-file-size="{{ max_file_size }}">
+    <a class="skip-link" href="#main"
+       data-i18n="skip">Skip to content</a>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="/">
+                <span class="brand-icon" aria-hidden="true">
+                    &lt;/&gt;
+                </span>
+
+                <span>
+                    <strong>CodeQuality</strong>
+                    <small>ANALYZER / v0.1.0</small>
+                </span>
+            </a>
+
+            <div class="header-actions">
+                <span class="local-status">
+                    <span class="status-dot"></span>
+                    <span data-i18n="local">Local mode</span>
+                </span>
+
+                <div class="language-switch"
+                     role="group"
+                     aria-label="Language">
+                    <button type="button"
+                            data-lang="en"
+                            aria-pressed="true">EN</button>
+
+                    <button type="button"
+                            data-lang="ru"
+                            aria-pressed="false">RU</button>
+                </div>
+
+                <button id="theme-toggle"
+                        class="icon-button"
+                        type="button"
+                        aria-label="Change theme">
+                    <span id="theme-icon"
+                          aria-hidden="true">☀</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+
+        <section class="page-heading">
+            <p class="eyebrow"
+               data-i18n="workspace">WORKSPACE / ANALYSIS</p>
+
+            <h1 data-i18n="title">Source code analysis</h1>
+
+            <p class="muted" data-i18n="subtitle">
+                Inspect Python code quality, type safety
+                and security.
+            </p>
+        </section>
+
+        <div class="workspace-grid">
+
+            <section class="panel input-panel">
+                <div class="panel-heading">
+                    <h2 data-i18n="source">Source code</h2>
+                    <span class="tag">Python</span>
+                </div>
+
+                <div class="tabs" role="group"
+                     aria-label="Input mode">
+
+                    <button type="button"
+                            class="tab active"
+                            data-mode="code"
+                            aria-pressed="true"
+                            data-i18n="paste">Paste code</button>
+
+                    <button type="button"
+                            class="tab"
+                            data-mode="file"
+                            aria-pressed="false"
+                            data-i18n="upload">Upload file</button>
+                </div>
+
+                <div id="code-panel">
+                    <div class="editor-toolbar">
+                        <span>source.py</span>
+
+                        <button type="button"
+                                id="load-example"
+                                class="text-button"
+                                data-i18n="example">
+                            Load example
+                        </button>
+                    </div>
+
+                    <textarea id="source-code"
+                              aria-label="Python source code"
+                              spellcheck="false"
+                              autocomplete="off"
+                              autocapitalize="off"
+                              maxlength="{{ max_code_length }}"
+                              placeholder="# Write your Python code here"></textarea>
+
+                    <div class="editor-footer">
+                        <span id="line-count">1 line</span>
+
+                        <span id="character-count">
+                            0 / {{ max_code_length }}
+                        </span>
+                    </div>
+                </div>
+
+                <div id="file-panel" hidden>
+                    <div id="drop-zone" class="drop-zone">
+                        <div class="upload-symbol"
+                             aria-hidden="true">↑</div>
+
+                        <h3 data-i18n="drop">
+                            Drop your Python file here
+                        </h3>
+
+                        <p class="muted">.py · UTF-8</p>
+
+                        <label for="file-input"
+                               class="button secondary"
+                               data-i18n="browse">
+                            Browse files
+                        </label>
+
+                        <input id="file-input"
+                               class="visually-hidden"
+                               type="file"
+                               accept=".py,text/x-python">
+
+                        <p id="file-info"
+                           class="muted"
+                           aria-live="polite"></p>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="panel settings-panel">
+                <div class="panel-heading">
+                    <h2 data-i18n="engines">
+                        Analysis engines
+                    </h2>
+                </div>
+
+                <p class="muted"
+                   data-i18n="engineHint">
+                    Select the tools for your scan.
+                </p>
+
+                <div class="analyzer-list">
+
+                    <label class="analyzer-option">
+                        <input type="checkbox"
+                               name="analyzer"
+                               value="ruff" checked>
+                        <span>
+                            <strong>Ruff</strong>
+                            <small data-i18n="ruffDesc">
+                                Code quality &amp; linting
+                            </small>
+                        </span>
+                    </label>
+
+                    <label class="analyzer-option">
+                        <input type="checkbox"
+                               name="analyzer"
+                               value="pylint" checked>
+                        <span>
+                            <strong>Pylint</strong>
+                            <small data-i18n="pylintDesc">
+                                Code structure
+                            </small>
+                        </span>
+                    </label>
+
+                    <label class="analyzer-option">
+                        <input type="checkbox"
+                               name="analyzer"
+                               value="mypy" checked>
+                        <span>
+                            <strong>mypy</strong>
+                            <small data-i18n="mypyDesc">
+                                Static type checking
+                            </small>
+                        </span>
+                    </label>
+
+                    <label class="analyzer-option">
+                        <input type="checkbox"
+                               name="analyzer"
+                               value="bandit" checked>
+                        <span>
+                            <strong>Bandit</strong>
+                            <small data-i18n="banditDesc">
+                                Security analysis
+                            </small>
+                        </span>
+                    </label>
+                </div>
+
+                <button id="run-analysis"
+                        type="button"
+                        class="button primary"
+                        data-i18n="run">
+                    Run analysis
+                </button>
+
+                <div class="security-note">
+                    <strong data-i18n="privacy">
+                        Local static analysis
+                    </strong>
+
+                    <p data-i18n="privacyDesc">
+                        Source code is inspected without
+                        intentionally executing it.
+                        Use trusted test files only.
+                    </p>
+                </div>
+            </aside>
+        </div>
+
+        <div id="feedback"
+             class="feedback"
+             role="status"
+             aria-live="polite"
+             hidden></div>
+
+        <section id="loading"
+                 class="panel loading-panel"
+                 role="status"
+                 hidden>
+            <div class="spinner"
+                 aria-hidden="true"></div>
+
+            <h2 data-i18n="running">
+                Analysis in progress
+            </h2>
+
+            <p class="muted" data-i18n="runningDesc">
+                Running the selected static analyzers.
+            </p>
+        </section>
+
+        <section id="results" hidden>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow"
+                       data-i18n="report">ANALYSIS REPORT</p>
+
+                    <h2 data-i18n="overview">
+                        Analysis overview
+                    </h2>
+
+                    <p id="result-meta" class="muted"></p>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <article class="metric">
+                    <span data-i18n="total">Total findings</span>
+                    <strong id="metric-total">0</strong>
+                </article>
+
+                <article class="metric">
+                    <span data-i18n="high">High</span>
+                    <strong id="metric-high"
+                            class="severity-high">0</strong>
+                </article>
+
+                <article class="metric">
+                    <span data-i18n="medium">Medium</span>
+                    <strong id="metric-medium"
+                            class="severity-medium">0</strong>
+                </article>
+
+                <article class="metric">
+                    <span data-i18n="low">Low</span>
+                    <strong id="metric-low"
+                            class="severity-low">0</strong>
+                </article>
+
+                <article class="metric">
+                    <span data-i18n="info">Info</span>
+                    <strong id="metric-info">0</strong>
+                </article>
+
+                <article class="metric">
+                    <span data-i18n="unknown">Unknown</span>
+                    <strong id="metric-unknown">0</strong>
+                </article>
+            </div>
+
+            <div class="report-grid">
+                <section class="panel">
+                    <h2 data-i18n="distribution">
+                        Findings by analyzer
+                    </h2>
+
+                    <div id="analyzer-chart"
+                         class="chart"></div>
+                </section>
+
+                <section class="panel">
+                    <h2 data-i18n="execution">
+                        Execution status
+                    </h2>
+
+                    <div id="execution-status"
+                         class="execution-list"></div>
+                </section>
+            </div>
+
+            <section class="panel diagnostics-panel">
+                <div class="panel-heading">
+                    <h2 data-i18n="diagnostics">
+                        Diagnostics
+                    </h2>
+
+                    <span id="visible-count"
+                          class="muted"></span>
+                </div>
+
+                <div class="filters">
+                    <input type="search"
+                           id="search"
+                           aria-label="Search diagnostics"
+                           maxlength="200"
+                           placeholder="Search diagnostics...">
+
+                    <select id="severity-filter"
+                            aria-label="Filter by severity">
+                        <option value="all"
+                                data-i18n="allSeverity">
+                            All severities
+                        </option>
+                        <option value="high"
+                                data-i18n="high">High</option>
+                        <option value="medium"
+                                data-i18n="medium">Medium</option>
+                        <option value="low"
+                                data-i18n="low">Low</option>
+                        <option value="info"
+                                data-i18n="info">Info</option>
+                        <option value="unknown"
+                                data-i18n="unknown">Unknown</option>
+                    </select>
+
+                    <select id="analyzer-filter"
+                            aria-label="Filter by analyzer">
+                        <option value="all"
+                                data-i18n="allAnalyzers">
+                            All analyzers
+                        </option>
+                        <option value="ruff">Ruff</option>
+                        <option value="pylint">Pylint</option>
+                        <option value="mypy">mypy</option>
+                        <option value="bandit">Bandit</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col"
+                                    data-i18n="severity">Severity</th>
+                                <th scope="col"
+                                    data-i18n="analyzer">Analyzer</th>
+                                <th scope="col"
+                                    data-i18n="rule">Rule</th>
+                                <th scope="col"
+                                    data-i18n="location">Location</th>
+                                <th scope="col"
+                                    data-i18n="message">Message</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="issues-body"></tbody>
+                    </table>
+                </div>
+
+                <p id="empty-results"
+                   class="empty-state"
+                   data-i18n="empty"
+                   hidden>
+                    No matching diagnostics.
+                </p>
+
+                <div class="pagination">
+                    <button id="previous-page"
+                            type="button"
+                            class="button secondary"
+                            data-i18n="previous">Previous</button>
+
+                    <span id="page-info"></span>
+
+                    <button id="next-page"
+                            type="button"
+                            class="button secondary"
+                            data-i18n="next">Next</button>
+                </div>
+            </section>
+
+            <p class="report-disclaimer"
+               data-i18n="disclaimer">
+                Findings are diagnostic messages, not
+                confirmed unique defects. Manual review
+                may be required.
+            </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>CodeQuality Analyzer © 2026</span>
+
+        <span data-i18n="research">
+            Research prototype · METU
+        </span>
+    </footer>
+</body>
+</html>
