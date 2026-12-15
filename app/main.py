@@ -11,6 +11,10 @@ from app.api.analysis import router as analysis_router
 from app.core.config import settings
 from app.core.security import SecurityHeadersMiddleware
 
+from app.core.rate_limiter import RateLimitMiddleware
+from app.core.request_guard import RequestGuardMiddleware
+from app.core.request_limits import RequestSizeLimitMiddleware
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -32,12 +36,22 @@ def create_app() -> FastAPI:
     )
 
     application.add_middleware(
+        RequestSizeLimitMiddleware,
+    )
+    application.add_middleware(
+        RateLimitMiddleware,
+    )
+    application.add_middleware(
+        RequestGuardMiddleware,
+    )
+    application.add_middleware(
         TrustedHostMiddleware,
         allowed_hosts=settings.allowed_hosts,
     )
     application.add_middleware(
         SecurityHeadersMiddleware,
     )
+
     application.add_exception_handler(
         RequestValidationError,
         validation_exception_handler,

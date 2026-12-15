@@ -51,6 +51,31 @@ class Settings(BaseSettings):
         le=10,
     )
 
+    max_request_size: int = Field(
+        default=2 * 1024 * 1024,
+        ge=1024,
+        le=10 * 1024 * 1024,
+    )
+
+    rate_limit_requests: int = Field(
+        default=10,
+        ge=1,
+        le=100,
+    )
+
+    rate_limit_window: int = Field(
+        default=60,
+        ge=1,
+        le=3600,
+    )
+
+    allowed_origins: list[str] = Field(
+        default_factory=lambda: [
+            "http://127.0.0.1:8000",
+            "http://localhost:8000",
+        ]
+    )
+
     @property
     def is_production(self) -> bool:
         return self.environment == "production"
