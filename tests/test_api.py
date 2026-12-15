@@ -60,3 +60,43 @@ def test_unknown_endpoint() -> None:
 def test_invalid_http_method() -> None:
     response = client.post("/api/health")
     assert response.status_code == 405
+
+def test_validation_error_does_not_expose_input() -> None:
+    from fastapi import FastAPI
+
+    from app.core.exceptions import (
+        validation_exception_handler,
+    )
+    from app.schemas.analysis import CodeAnalysisRequest
+    from fastapi.exceptions import RequestValidationError
+
+    test_app = FastAPI()
+
+    test_app.add_exception_handler(
+        RequestValidationError,
+        validation_exception_handler,
+    )
+
+    @test_app.post("/validate")
+    async def validate(request: CodeAnalysisRequest):
+        return {"status": "ok"}
+
+    test_client = TestClient(test_app)
+    sensitive_value = "secret-test-password"
+
+    response = test_client.post(
+        "/validate",
+        json={
+            "code": "print('Hello')",
+            "unexpected_field": sensitive_value,
+        },
+    )
+
+    assert response.status_code == 422
+    assert sensitive_value not in response.text
+
+    assert response.json() == {
+        "detail": "Request validation failed.",
+        "error_code": "VALIDATION_ERROR",
+    }
+

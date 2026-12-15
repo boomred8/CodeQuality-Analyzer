@@ -1,5 +1,8 @@
 import logging
 
+from fastapi.exceptions import RequestValidationError
+from app.core.exceptions import validation_exception_handler
+
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -34,6 +37,10 @@ def create_app() -> FastAPI:
     )
     application.add_middleware(
         SecurityHeadersMiddleware,
+    )
+    application.add_exception_handler(
+        RequestValidationError,
+        validation_exception_handler,
     )
     application.include_router(analysis_router)
 
