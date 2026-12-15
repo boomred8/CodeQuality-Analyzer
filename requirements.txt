@@ -8,3 +8,4 @@ mypy
 bandit
 pytest
 httpx
+pydantic-settings

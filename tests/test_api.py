@@ -1,0 +1,62 @@
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+
+client = TestClient(
+    app,
+    base_url="http://localhost",
+)
+
+def test_root() -> None:
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert response.json()["name"] == "CodeQuality Analyzer"
+
+def test_health_check() -> None:
+    response = client.get("/api/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+def test_get_analyzers() -> None:
+    response = client.get("/api/analyzers")
+    assert response.status_code == 200
+
+    names = {
+        analyzer["name"]
+        for analyzer in response.json()
+    }
+
+    assert names == {
+        "ruff",
+        "pylint",
+        "mypy",
+        "bandit",
+    }
+
+def test_security_headers() -> None:
+    response = client.get("/api/health")
+
+    assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["cache-control"] == "no-store"
+    assert response.headers["referrer-policy"] == "no-referrer"
+    assert "content-security-policy" in response.headers
+
+
+def test_invalid_host_header() -> None:
+    response = client.get(
+        "/api/health",
+        headers={"Host": "evil.example"},
+    )
+    assert response.status_code == 400
+
+def test_unknown_endpoint() -> None:
+    response = client.get("/api/unknown")
+    assert response.status_code == 404
+
+def test_invalid_http_method() -> None:
+    response = client.post("/api/health")
+    assert response.status_code == 405
