@@ -1,11 +1,24 @@
-fastapi
-uvicorn
-python-multipart
-jinja2
-ruff
-pylint
-mypy
-bandit
-pytest
-httpx
-pydantic-settings
+
+# Web framework
+fastapi==0.168.1
+uvicorn==0.57.0
+python-multipart==0.0.34
+Jinja2==3.1.6
+
+# Configuration and validation
+pydantic==2.14.4
+pydantic-settings==2.16.4
+
+# Static analysis tools
+ruff==0.17.7
+pylint==4.2.0
+mypy==2.4.1
+bandit==1.9.4
+
+# Testing
+pytest==9.2.0
+pytest-cov==7.1.0
+httpx==0.29.0
+
+# Dependency security audit
+pip-audit==2.10.1

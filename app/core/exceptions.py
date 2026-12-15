@@ -8,9 +8,12 @@ logger = logging.getLogger(__name__)
 
 async def validation_exception_handler(
     request: Request,
-    exc: RequestValidationError,
+    exc: Exception,
 ) -> JSONResponse:
     """Return validation errors without exposing user input."""
+    if not isinstance(exc, RequestValidationError):
+        raise exc
+
     errors = exc.errors()
 
     logger.warning(

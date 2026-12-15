@@ -125,7 +125,7 @@ async def analyze_file(
 
             code = await read_uploaded_source(upload)
 
-            payload = {"code": code}
+            payload: dict[str, object] = {"code": code}
 
             if selected_analyzers:
                 payload["analyzers"] = selected_analyzers
