@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+jinja2
+ruff
+pylint
+mypy
+bandit
+pytest
+httpx

@@ -1,0 +1,60 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="aiofiles" />
+          <option value="aiogram" />
+          <option value="aiohappyeyeballs" />
+          <option value="aiohttp" />
+          <option value="aiosignal" />
+          <option value="annotated-types" />
+          <option value="attrs" />
+          <option value="certifi" />
+          <option value="frozenlist" />
+          <option value="idna" />
+          <option value="magic-filter" />
+          <option value="multidict" />
+          <option value="propcache" />
+          <option value="pydantic" />
+          <option value="pydantic_core" />
+          <option value="python-dotenv" />
+          <option value="typing-inspection" />
+          <option value="typing_extensions" />
+          <option value="yarl" />
+          <option value="pillow" />
+          <option value="charset-normalizer" />
+          <option value="requests" />
+          <option value="urllib3" />
+          <option value="alembic" />
+          <option value="annotated-doc" />
+          <option value="anyio" />
+          <option value="blinker" />
+          <option value="click" />
+          <option value="colorama" />
+          <option value="DateTime" />
+          <option value="fastapi" />
+          <option value="Flask" />
+          <option value="flask-cors" />
+          <option value="greenlet" />
+          <option value="h11" />
+          <option value="itsdangerous" />
+          <option value="Jinja2" />
+          <option value="Mako" />
+          <option value="MarkupSafe" />
+          <option value="psycopg2-binary" />
+          <option value="pydantic-settings" />
+          <option value="python-multipart" />
+          <option value="pytz" />
+          <option value="SQLAlchemy" />
+          <option value="starlette" />
+          <option value="uvicorn" />
+          <option value="Werkzeug" />
+          <option value="zope.interface" />
+          <option value="asyncpg" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

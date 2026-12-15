@@ -1,0 +1,35 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# PyCharm
+.idea/
+
+# Environment variables
+.env
+
+# Analyzer cache
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.pylint.d/
+
+# Temporary files
+temp/
+uploads/
+*.tmp
+
+# Logs
+*.log
+
+# Test coverage
+.coverage
+htmlcov/
+
+# OS files
+.DS_Store
+Thumbs.db
