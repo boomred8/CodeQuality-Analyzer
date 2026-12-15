@@ -36,3 +36,8 @@ Thumbs.db
 
 # Local audit reports
 audit/
+# Release testing environment
+.venv-release/
+
+# Local startup command
+/run
