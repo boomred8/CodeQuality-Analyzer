@@ -13,7 +13,10 @@ import {
     savePreference,
 } from "./i18n.js";
 
-import { translateDiagnostic } from "./diagnostics-i18n.js";
+import {
+    translateDiagnostic,
+    translateRecommendation
+} from "./diagnostics-i18n.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -429,7 +432,7 @@ function renderTable() {
                 element(
                     "small",
                     `${t("recommendation")}: ` +
-                    issue.recommendation,
+                    translateRecommendation(issue, getLanguage()),
                     "recommendation"
                 )
             );
