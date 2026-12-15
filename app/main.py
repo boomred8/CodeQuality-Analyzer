@@ -15,6 +15,7 @@ from app.core.rate_limiter import RateLimitMiddleware
 from app.core.request_guard import RequestGuardMiddleware
 from app.core.request_limits import RequestSizeLimitMiddleware
 
+from app.api.file_analysis import router as file_analysis_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -57,6 +58,7 @@ def create_app() -> FastAPI:
         validation_exception_handler,
     )
     application.include_router(analysis_router)
+    application.include_router(file_analysis_router)
 
     @application.get("/", tags=["General"])
     async def root() -> dict[str, str]:

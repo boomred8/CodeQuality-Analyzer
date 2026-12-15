@@ -28,6 +28,26 @@ class RequestGuardMiddleware:
 
         headers = Headers(scope=scope)
 
+        content_encoding = (
+            headers.get("content-encoding", "identity")
+            .strip()
+            .lower()
+        )
+
+        if content_encoding != "identity":
+            await self._reject(
+                scope, receive, send,
+                415, "Unsupported content encoding.",
+            )
+            return
+
+        if len(headers.getlist("content-type")) != 1:
+            await self._reject(
+                scope, receive, send,
+                400, "Invalid Content-Type header.",
+            )
+            return
+
         origin = headers.get("origin")
 
         if (
